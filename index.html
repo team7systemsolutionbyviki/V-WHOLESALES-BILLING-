@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>V MASTER BILLING - Professional Wholesale & Patti Billing</title>
+    
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/print.css" media="print">
+</head>
+<body class="bg-light">
+
+    <!-- LOGIN SCREEN -->
+    <div id="login-screen" class="vh-100 d-flex justify-content-center align-items-center bg-dark-blue">
+        <div class="card shadow-lg border-0 login-card">
+            <div class="card-body p-5">
+                <div class="text-center mb-4">
+                    <h2 class="fw-bold text-primary"><i class="fas fa-store"></i> V MASTER BILLING</h2>
+                    <p class="text-muted">Wholesale Market Management System</p>
+                </div>
+                <form id="login-form">
+                    <div class="mb-3">
+                        <label class="form-label">Phone or Email</label>
+                        <input type="text" class="form-control form-control-lg" id="login-email" value="VIKI" required>
+                    </div>
+                    <div class="mb-4">
+                        <label class="form-label">Password</label>
+                        <input type="password" class="form-control form-control-lg" id="login-password" value="VIKI1101" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-lg w-100 fw-bold">Login to Counter</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- MAIN APP WRAPPER -->
+    <div id="app-wrapper" class="d-none">
+        
+        <!-- SIDEBAR -->
+        <nav id="sidebar" class="bg-dark-blue text-white shadow-sm">
+            <div class="sidebar-header d-flex align-items-center p-3 border-bottom border-secondary">
+                <h4 class="m-0 fw-bold"><i class="fas fa-store"></i> V MASTER BILLING</h4>
+            </div>
+            <ul class="list-unstyled components">
+                <li class="active">
+                    <a href="#" data-page="dashboard"><i class="fas fa-tachometer-alt"></i> Dashboard</a>
+                </li>
+                <li>
+                    <a href="#" data-page="pos"><i class="fas fa-file-invoice-dollar"></i> Patti Bill (POS)</a>
+                </li>
+                <li>
+                    <a href="#" data-page="products"><i class="fas fa-box"></i> Products & Rates</a>
+                </li>
+                <li>
+                    <a href="#" data-page="rates"><i class="fas fa-percent"></i> Special Rates</a>
+                </li>
+                <li>
+                    <a href="#" data-page="masters"><i class="fas fa-tags"></i> Categories & Units</a>
+                </li>
+                <li>
+                    <a href="#" data-page="customers"><i class="fas fa-users"></i> Customers / Parties</a>
+                </li>
+                <li>
+                    <a href="#" data-page="purchase"><i class="fas fa-truck-loading"></i> Purchase Management</a>
+                </li>
+                <li>
+                    <a href="#" data-page="expenses"><i class="fas fa-wallet"></i> Expenses Manager</a>
+                </li>
+                <li>
+                    <a href="#" data-page="accounting"><i class="fas fa-book"></i> Accounts & Ledger</a>
+                </li>
+                <li>
+                    <a href="#" data-page="reports"><i class="fas fa-chart-bar"></i> Reports</a>
+                </li>
+                <li>
+                    <a href="#" data-page="settings"><i class="fas fa-cog"></i> Settings</a>
+                </li>
+            </ul>
+        </nav>
+
+        <!-- PAGE CONTENT -->
+        <div id="content">
+            <!-- TOP NAVBAR -->
+            <nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm px-3 topbar">
+                <button type="button" id="sidebarCollapse" class="btn btn-primary">
+                    <i class="fas fa-bars"></i>
+                </button>
+                
+                <div class="ms-3 d-none d-md-block">
+                    <h5 class="mb-0 text-dark fw-bold" id="page-title">Dashboard</h5>
+                    <small class="text-success"><i class="fas fa-circle text-success" style="font-size: 8px;"></i> Online Sync Active</small>
+                </div>
+
+                <div class="ms-auto d-flex align-items-center">
+                    <button class="btn btn-outline-danger me-2" onclick="app.syncData()"><i class="fas fa-sync"></i> Sync</button>
+                    <div class="dropdown">
+                        <button class="btn btn-light dropdown-toggle" type="button" id="userMenu" data-bs-toggle="dropdown">
+                            <i class="fas fa-user-circle fa-lg"></i> Admin User
+                        </button>
+                        <ul class="dropdown-menu dropdown-menu-end">
+                            <li><a class="dropdown-item" href="#"><i class="fas fa-user"></i> Profile</a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item text-danger" href="#" id="logout-btn"><i class="fas fa-sign-out-alt"></i> Logout</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </nav>
+
+            <!-- MAIN CONTENT AREA -->
+            <div class="container-fluid p-4" id="main-content">
+                <!-- Views will be loaded here via JS -->
+            </div>
+        </div>
+    </div>
+
+    <!-- PRINT TEMPLATE (Hidden from UI) -->
+    <div id="print-area" class="d-none">
+        <!-- Thermal Receipt Template -->
+        <div class="thermal-receipt" id="receipt-template">
+            <div class="receipt-header text-center">
+                <h3 class="shop-name fw-bold mb-0">V MASTER BILLING</h3>
+                <p class="market-name mb-0">City Main Market, Block A</p>
+                <p class="phone mb-0">Ph: +91-9876543210</p>
+                <p class="gstin mb-1">GSTIN: 33ABCDE1234F1Z5</p>
+                <hr>
+                <h5 class="bill-title fw-bold">PATTI BILL / TAX INVOICE</h5>
+            </div>
+            
+            <div class="receipt-info mt-2">
+                <div class="d-flex justify-content-between">
+                    <span>Bill No: <b id="print-bill-no">1001</b></span>
+                    <span>Date: <b id="print-date">10/05/2026</b></span>
+                </div>
+                <div class="d-flex justify-content-between">
+                    <span>Customer: <b id="print-customer">Walk-in</b></span>
+                    <span>Time: <b id="print-time">10:30 AM</b></span>
+                </div>
+            </div>
+            
+            <hr>
+            <table class="receipt-table w-100">
+                <thead>
+                    <tr>
+                        <th class="text-start">Item</th>
+                        <th class="text-center">Qty/Wt</th>
+                        <th class="text-end">Rate</th>
+                        <th class="text-end">Total</th>
+                    </tr>
+                </thead>
+                <tbody id="print-items">
+                    <!-- Items inserted here -->
+                </tbody>
+            </table>
+            <hr>
+            
+            <div class="receipt-totals text-end">
+                <div class="d-flex justify-content-between">
+                    <span>Subtotal:</span>
+                    <strong id="print-subtotal">₹0.00</strong>
+                </div>
+                <div class="d-flex justify-content-between">
+                    <span>Coolie/Charges:</span>
+                    <span id="print-charges">₹0.00</span>
+                </div>
+                <div class="d-flex justify-content-between mt-1 pt-1 border-top border-dark">
+                    <span class="fs-5 fw-bold">Grand Total:</span>
+                    <strong class="fs-5 fw-bold" id="print-total">₹0.00</strong>
+                </div>
+            </div>
+            
+            <hr>
+            <div class="receipt-footer text-center">
+                <p class="mb-0">Balance Due: <b id="print-balance">₹0.00</b></p>
+                <p class="mt-2 mb-0">Thank you for your business!</p>
+                <p class="small">Software by V MASTER BILLING</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Firebase SDKs -->
+    <script src="https://www.gstatic.com/firebasejs/10.8.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.8.1/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.8.1/firebase-firestore-compat.js"></script>
+
+    <!-- Bootstrap 5 JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- External Libraries for Reports -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.23/jspdf.plugin.autotable.min.js"></script>
+    
+    <!-- Application Scripts -->
+    <script src="js/firebase-config.js"></script>
+    <script src="js/db-schema.js"></script>
+    <script src="js/views.js"></script>
+    <script src="js/pricing.js"></script>
+    <script src="js/app.js"></script>
+    <script src="js/pos.js"></script>
+    <script src="js/purchase.js"></script>
+    <script src="js/expenses.js"></script>
+    <script src="js/reports.js"></script>
+
+</body>
+</html>

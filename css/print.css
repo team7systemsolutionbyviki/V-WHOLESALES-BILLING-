@@ -1,0 +1,83 @@
+/* Thermal Print CSS */
+@media print {
+    @page {
+        margin: 0;
+        size: 80mm 297mm; /* Default to 80mm width */
+    }
+
+    /* Hide everything except print area */
+    body * {
+        visibility: hidden;
+    }
+
+    #print-area, #print-area * {
+        visibility: visible;
+    }
+
+    #print-area {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 80mm; /* Match thermal printer width */
+        padding: 5mm;
+        font-family: 'Courier New', Courier, monospace;
+        color: #000;
+        background: #fff;
+    }
+
+    /* Print styling resets */
+    .thermal-receipt {
+        width: 100%;
+        margin: 0 auto;
+        font-size: 12px;
+        line-height: 1.4;
+    }
+
+    .thermal-receipt h3 {
+        font-size: 18px;
+        margin: 5px 0;
+    }
+
+    .thermal-receipt h5 {
+        font-size: 14px;
+        margin: 5px 0;
+    }
+
+    .thermal-receipt p {
+        margin: 2px 0;
+        font-size: 12px;
+    }
+
+    .thermal-receipt hr {
+        border-top: 1px dashed #000;
+        margin: 8px 0;
+        opacity: 1;
+    }
+
+    .receipt-table {
+        width: 100%;
+        border-collapse: collapse;
+    }
+
+    .receipt-table th, .receipt-table td {
+        padding: 4px 0;
+        border-bottom: 1px dashed #ccc;
+    }
+
+    .receipt-table th {
+        font-weight: bold;
+        border-bottom: 1px dashed #000;
+    }
+
+    .receipt-totals strong {
+        font-size: 14px;
+    }
+
+    /* Helper classes */
+    .text-center { text-align: center; }
+    .text-start { text-align: left; }
+    .text-end { text-align: right; }
+    .fw-bold { font-weight: bold; }
+    .mb-0 { margin-bottom: 0; }
+    .mt-2 { margin-top: 8px; }
+}
